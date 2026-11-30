@@ -2,165 +2,196 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>JUDI — Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
   <style>
     :root {
-      --bg: #0b0b12; --bg2: #14141f; --card: #1a1a28; --card2: #232336; --border: rgba(255,255,255,.08);
-      --text: #f4f4f8; --muted: #9393a8; --accent: #ff7a3d; --accent2: #ff9a5c; --accent-glow: rgba(255,122,61,.35);
-      --red: #ff5468; --green: #3ddc84; --gray: #6b7280; --radius: 18px;
-      --safe-b: env(safe-area-inset-bottom, 0px);
+      --bg: #0e0e14;
+      --bg2: #16161f;
+      --card: #1c1c28;
+      --card2: #232334;
+      --border: #2a2a3d;
+      --text: #f2f2f7;
+      --muted: #8a8a9e;
+      --accent: #ff7a3d;
+      --accent2: #ff9a5c;
+      --red: #ff4d4d;
+      --green: #4ade80;
+      --gray: #6b7280;
+      --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
-      -webkit-font-smoothing: antialiased; line-height: 1.35;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #1f1a2e 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    body::before { /* мягкое свечение на фоне */
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background: radial-gradient(520px 320px at 85% -5%, rgba(255,122,61,.22), transparent 70%),
-                  radial-gradient(480px 360px at -10% 30%, rgba(120,90,255,.16), transparent 70%);
-    }
-    .app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: calc(96px + var(--safe-b)); }
+    .app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 70px; }
 
+    /* Header */
     .header {
-      padding: 14px 18px 12px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 10; background: rgba(11,11,18,.72);
-      backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-      border-bottom: 1px solid var(--border);
+      padding: 16px 18px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; background: rgba(14,14,20,.75); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px); z-index: 10; border-bottom: 1px solid var(--border);
     }
-    .header h1 { font-size: 22px; font-weight: 800; letter-spacing: .5px; background: linear-gradient(135deg,#fff,var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .header .sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .header h1 { font-size: 20px; font-weight: 700; }
+    .header .sub { font-size: 12px; color: var(--muted); }
     .header .premium-badge {
-      background: linear-gradient(135deg, #ffb347, #ff5e3a); color: #fff; font-size: 12px; font-weight: 700;
-      padding: 7px 13px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px;
-      box-shadow: 0 6px 18px var(--accent-glow);
+      background: linear-gradient(135deg, #ff8c42, #ff5e3a);
+      color: #fff; font-size: 11px; font-weight: 700;
+      padding: 5px 12px; border-radius: 20px; cursor: pointer;
+      display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 4px 12px rgba(255,100,50,.35);
     }
+    .header .premium-badge img { width: 14px; height: 14px; }
 
-    .hero {
-      margin: 14px 14px 4px; padding: 20px 18px; border-radius: 24px; position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #ff7a3d 0%, #ff4f6d 55%, #8a5cff 100%);
-      box-shadow: 0 14px 40px rgba(255,90,80,.3);
-    }
-    .hero::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.14); }
-    .hero h2 { font-size: 24px; font-weight: 800; position: relative; }
-    .hero p { font-size: 13px; opacity: .92; margin-top: 4px; position: relative; max-width: 80%; }
-    .hero .pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 5px 11px; border-radius: 20px; background: rgba(0,0,0,.25); font-size: 12px; font-weight: 600; position: relative; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .dot.off { background: var(--gray); box-shadow: none; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 14px 0; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; text-align: center; }
-    .stat b { display: block; font-size: 20px; font-weight: 800; }
-    .stat span { font-size: 11px; color: var(--muted); }
-
+    /* Cards */
     .card {
-      background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--border);
-      border-radius: 22px; padding: 16px; margin: 10px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.28);
+      background: linear-gradient(180deg, var(--card) 0%, var(--bg2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; margin: 10px 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.25);
     }
-    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .card-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .card-desc { font-size: 13px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 0 14px; }
     .tile {
-      position: relative; background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--border);
-      border-radius: 20px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-      transition: transform .15s, border-color .2s, box-shadow .2s; box-shadow: 0 6px 18px rgba(0,0,0,.22); min-height: 118px;
+      background: linear-gradient(180deg, var(--card) 0%, var(--bg2) 100%);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px 14px; cursor: pointer;
+      transition: transform .12s, border-color .15s, box-shadow .15s;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+      display: flex; align-items: center; gap: 12px;
     }
-    .tile:active { transform: scale(.95); }
-    .tile:hover { border-color: rgba(255,122,61,.5); box-shadow: 0 8px 22px var(--accent-glow); }
-    .tile .emoji {
-      font-size: 22px; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; margin: 0;
-      background: rgba(255,122,61,.14); background: color-mix(in srgb, var(--c, #ff7a3d) 20%, transparent);
+    .tile:active { transform: scale(.96); }
+    .tile:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(255,100,50,.15); }
+    .tile .emoji { font-size: 26px; margin-bottom: 8px; }
+    .tile .name { font-size: 14px; font-weight: 600; }
+    .tile .desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .tile.premium::after {
+      content: "👑"; position: absolute; top: 8px; right: 10px; font-size: 14px;
     }
-    .tile .name { font-size: 14px; font-weight: 700; }
-    .tile .desc { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-    .tile.premium::after { content: "👑"; position: absolute; top: 10px; right: 12px; font-size: 14px; }
+    .tile { position: relative; }
 
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border-radius: 14px; border: none;
-      cursor: pointer; font-size: 14px; font-weight: 700; font-family: inherit; transition: transform .1s, opacity .15s, filter .15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 600; transition: transform .08s, opacity .15s;
     }
     .btn:active { transform: scale(.96); }
-    .btn:disabled { opacity: .5; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), #ff5e3a); color: #fff; box-shadow: 0 6px 16px var(--accent-glow); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent2); }
     .btn-ghost { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--red); color: #fff; }
-    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
+    /* Inputs */
     input, textarea, select {
-      width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.04);
-      color: var(--text); font-size: 15px; outline: none; font-family: inherit; transition: border-color .2s, box-shadow .2s;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg2); color: var(--text); font-size: 14px; outline: none;
+      font-family: inherit;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,122,61,.18); }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
     textarea { resize: vertical; min-height: 70px; }
-    label { font-size: 12px; color: var(--muted); margin-bottom: 5px; display: block; font-weight: 600; }
+    label { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: block; }
     .field { margin-bottom: 12px; }
 
-    .tpl-card { background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--border); border-radius: 20px; padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+    /* Template card */
+    .tpl-card {
+      background: linear-gradient(180deg, var(--card) 0%, var(--bg2) 100%);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    }
     .tpl-emoji { font-size: 24px; }
     .tpl-body { flex: 1; min-width: 0; }
-    .tpl-name { font-weight: 700; font-size: 14px; }
+    .tpl-name { font-weight: 600; font-size: 14px; }
     .tpl-text { font-size: 13px; color: var(--muted); margin-top: 2px; word-break: break-word; }
-    .tpl-meta { font-size: 11px; color: var(--accent2); margin-top: 4px; font-weight: 600; }
+    .tpl-meta { font-size: 11px; color: var(--accent); margin-top: 4px; }
     .tpl-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
-    .chat-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: linear-gradient(180deg, var(--card), var(--bg2)); margin-bottom: 8px; cursor: pointer; border: 1px solid var(--border); transition: transform .12s, border-color .2s; }
-    .chat-item:active { transform: scale(.98); }
+    /* Chat list */
+    .chat-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      border-radius: 18px; background: linear-gradient(180deg, var(--card) 0%, var(--bg2) 100%);
+      margin-bottom: 8px; cursor: pointer; border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    }
     .chat-item.active-mute { border-color: var(--red); }
-    .chat-avatar { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; overflow: hidden; background: linear-gradient(135deg, var(--accent), #8a5cff); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; }
-    .chat-name { font-weight: 700; font-size: 14px; }
+    .chat-avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff;
+    }
+    .chat-name { font-weight: 600; font-size: 14px; }
     .chat-sub { font-size: 12px; color: var(--muted); }
 
+    /* Bottom nav */
     .bottom-nav {
-      position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + var(--safe-b)); width: calc(100% - 24px); max-width: 456px;
-      background: rgba(24,24,36,.82); border: 1px solid var(--border); border-radius: 24px; padding: 6px;
-      backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
-      display: flex; justify-content: space-around; z-index: 20; box-shadow: 0 10px 30px rgba(0,0,0,.45);
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(22,22,31,.85); border-top: 1px solid var(--border);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: flex; justify-content: space-around; padding: 8px 0 14px; z-index: 20;
     }
-    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; color: var(--muted); font-size: 11px; font-weight: 600; padding: 8px 4px; border-radius: 18px; transition: background .2s, color .2s; }
-    .nav-item.active { color: #fff; background: linear-gradient(135deg, rgba(255,122,61,.9), rgba(255,79,109,.9)); box-shadow: 0 6px 16px var(--accent-glow); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; color: var(--muted); font-size: 11px; padding: 4px 12px; }
+    .nav-item.active { color: var(--accent); }
+    .nav-item .ni { font-size: 20px; }
+    .nav-item .ni img { width: 20px; height: 20px; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.62); backdrop-filter: blur(4px); z-index: 50; display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
-    .modal { background: linear-gradient(180deg, var(--card), var(--bg2)); border-radius: 28px 28px 0 0; width: 100%; max-width: 480px; padding: 22px 20px calc(20px + var(--safe-b)); max-height: 88vh; overflow-y: auto; box-shadow: 0 -10px 40px rgba(0,0,0,.5); animation: sheet .28s cubic-bezier(.2,.9,.3,1); border: 1px solid var(--border); border-bottom: none; }
-    .modal::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: -10px auto 14px; }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .modal {
+      background: linear-gradient(180deg, var(--card) 0%, var(--bg2) 100%);
+      border-radius: 24px 24px 0 0; width: 100%; max-width: 480px;
+      padding: 20px; max-height: 85vh; overflow-y: auto;
+      box-shadow: 0 -8px 30px rgba(0,0,0,.35);
+    }
     .modal h2 { font-size: 18px; margin-bottom: 14px; }
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
-    .modal-actions .btn { flex: 1; }
 
-    .section-header { padding: 18px 18px 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; font-weight: 700; }
+    /* Misc */
+    .section-header { padding: 14px 14px 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
     .row { display: flex; gap: 8px; align-items: center; }
     .spacer { height: 10px; }
-    .empty { text-align: center; color: var(--muted); padding: 34px 14px; font-size: 13px; }
+    .empty { text-align: center; color: var(--muted); padding: 30px 14px; font-size: 13px; }
     .crown { color: #ffd700; }
     .toggle { display: flex; align-items: center; gap: 8px; }
-    .switch { width: 46px; height: 26px; background: var(--card2); border-radius: 14px; position: relative; cursor: pointer; border: 1px solid var(--border); transition: background .2s; flex-shrink: 0; }
-    .switch.on { background: var(--accent); border-color: var(--accent); }
-    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: left .2s; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
-    .switch.on::after { left: 22px; }
-    .color-dot { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+    .switch {
+      width: 40px; height: 22px; background: var(--card2); border-radius: 12px; position: relative; cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .switch.on { background: var(--accent); }
+    .switch::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: left .2s;
+    }
+    .switch.on::after { left: 20px; }
+    .color-dot { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
     .color-dot.selected { border-color: #fff; }
-    .preview-box { background: rgba(255,255,255,.04); border: 1px dashed var(--border); border-radius: 12px; padding: 11px; font-size: 13px; margin-top: 8px; min-height: 40px; white-space: pre-wrap; }
+    .preview-box {
+      background: var(--bg2); border: 1px dashed var(--border); border-radius: 10px;
+      padding: 10px; font-size: 13px; margin-top: 8px; min-height: 40px; white-space: pre-wrap;
+    }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .chip { display: inline-block; padding: 6px 12px; border-radius: 20px; background: var(--card2); font-size: 12px; margin: 2px; cursor: pointer; border: 1px solid var(--border); font-weight: 600; }
+    .chip { display: inline-block; padding: 4px 10px; border-radius: 20px; background: var(--card2); font-size: 12px; margin: 2px; cursor: pointer; border: 1px solid var(--border); }
     .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .hidden { display: none !important; }
-    .toast { position: fixed; bottom: calc(92px + var(--safe-b)); left: 50%; transform: translate(-50%, 10px); max-width: 90%; background: rgba(30,30,44,.96); border: 1px solid var(--border); color: #fff; padding: 11px 18px; border-radius: 16px; font-size: 13px; font-weight: 600; z-index: 60; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.5); text-align: center; }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .toast.err { border-color: var(--red); }
-
-    .skeleton { height: 84px; margin: 10px 14px; border-radius: 20px; background: linear-gradient(90deg, var(--card) 25%, var(--card2) 50%, var(--card) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
-    #view > * { animation: rise .35s both; }
-    #view > *:nth-child(2) { animation-delay: .04s } #view > *:nth-child(3) { animation-delay: .08s } #view > *:nth-child(4) { animation-delay: .12s } #view > *:nth-child(5) { animation-delay: .16s }
-    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes sheet { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
-    @keyframes shimmer { to { background-position: -200% 0; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px;
+      z-index: 60; opacity: 0; transition: opacity .3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -267,73 +298,25 @@ const legacyNames = { 1: "Общий чат", 2: "Игровой", 3: "Адми�
 state.chats = state.chats.filter(c => !(legacyNames[c.id] && c.name === legacyNames[c.id]));
 
 function loadState(){ try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY)); return s ? { ...defaultState, ...s } : { ...defaultState }; } catch(e){ return { ...defaultState }; } }
-function saveState(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
-  if (apiMode && !_applying) { clearTimeout(_syncT); _syncT = setTimeout(syncSettingsToBot, 1200); } }
+function saveState(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
 function syncSettingsToBot(){
-  if (!canSendData()) return;
+  if (!tg || !tg.sendData) return;
   try {
     const payload = JSON.stringify({action:"save_templates",spamTemplates:state.spamTemplates,afkTemplates:state.afkTemplates,buttonTemplates:state.buttonTemplates,muteReply:state.muteReply,fontSettings:state.fontSettings});
-    if (!apiMode && new TextEncoder().encode(payload).length > 3900) { toast("Слишком много данных для одной синхронизации. Удали лишние шаблоны и повтори."); return; }
-    sendDataCompat(payload);
+    if (new TextEncoder().encode(payload).length > 3900) { toast("Слишком много данных для одной синхронизации. Удали лишние шаблоны и повтори."); return; }
+    tg.sendData(payload);
   } catch(e){ toast("Не удалось синхронизировать настройки"); }
 }
-function toast(msg, isErr){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.toggle("err", !!isErr); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2000); if(tg&&tg.HapticFeedback) try{tg.HapticFeedback.notificationOccurred(isErr?"error":"success");}catch(e){} }
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2000); if(tg&&tg.HapticFeedback) try{tg.HapticFeedback.notificationOccurred("success");}catch(e){} }
 function uid(){ return Date.now() + Math.floor(Math.random()*1000); }
 
 // User line
 const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 const inlineLaunch = !!(tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id);
 const connected = !!(tg && tg.sendData && !inlineLaunch);
-const API_BASE = ((new URLSearchParams(location.search)).get("api") || window.JUDI_API || "").replace(/\/$/, "");
-const apiMode = !!(API_BASE && tg && tg.initData);
-let _applying = false, _syncT = null;
-function canSendData(){ return apiMode || connected; }
-const SHOW_RESULT = new Set(["send_spam","send_message","send_buttons","start_game","invite_streak","buy_premium","profile_info"]);
-async function apiCall(path, body){
-  const r = await fetch(API_BASE + path, { method: "POST", headers: { "Content-Type": "application/json", "X-Init-Data": tg.initData }, body: JSON.stringify(body || {}) });
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  return r.json();
-}
-async function send(payload){
-  try {
-    const r = await apiCall("/api/action", payload);
-    const msgs = r.messages || [];
-    if (!r.ok || msgs.some(m => m.startsWith("❌"))) toast(msgs.filter(m => m.startsWith("❌")).pop() || "Не удалось выполнить", true);
-    else if (SHOW_RESULT.has(payload.action) && msgs.length) toast(msgs[msgs.length - 1]);
-    if (["mute_toggle","afk_toggle","invite_streak","start_game"].includes(payload.action)) loadRemote(false);
-    return r.ok;
-  } catch (e) { toast("Нет связи с сервером JUDI", true); return false; }
-}
-function sendDataCompat(str){ if (apiMode) { send(JSON.parse(str)); } else { tg.sendData(str); } }
-function closeIfLegacy(ms){ if (!apiMode) setTimeout(() => { try { tg.close(); } catch(e){} }, ms || 600); }
-async function loadRemote(first){
-  if (!apiMode) return;
-  try {
-    const r = await apiCall("/api/state", {});
-    _applying = true;
-    state.premium = !!r.premium; state.premiumUntil = r.premiumUntil || null; state.stars = r.stars || 0;
-    state.refLink = r.refLink || ""; state.invited = r.invited || 0; state.streaks = r.streaks || [];
-    const prev = new Map(state.chats.map(c => [c.id, c]));
-    state.chats = (r.chats || []).map(c => ({
-      id: c.id, name: c.name, avatar: (c.name || "?").charAt(0).toUpperCase(), last: c.last, muted: !!c.muted, type: "private",
-      avatarUrl: c.hasAvatar ? `${API_BASE}/api/avatar/${c.id}?auth=${encodeURIComponent(tg.initData)}` : null,
-    }));
-    const t = r.templates || {};
-    ["spamTemplates","afkTemplates","buttonTemplates"].forEach(k => { if (Array.isArray(t[k]) && t[k].length) state[k] = t[k]; });
-    if (r.muteReply) state.muteReply = r.muteReply;
-    if (r.font) state.fontSettings = { ...state.fontSettings, ...r.font };
-    state.afkTemplates.forEach(x => { x.active = !!(r.afk && r.afk.activation_id && x.activation_id === r.afk.activation_id); });
-    if (state.selectedChat && !state.chats.some(c => c.id === state.selectedChat)) state.selectedChat = null;
-    saveState(); _applying = false;
-    window._loading = false;
-    const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if (first || (!document.querySelector("#modalRoot .modal") && !typing)) render();
-    setOnline(true);
-  } catch (e) { _applying = false; window._loading = false; setOnline(false); if (first) render(); }
-}
-function setOnline(on){ const el = document.getElementById("userLine"); if (el && u) el.textContent = "@" + (u.username || u.first_name || u.id) + (on ? " · онлайн" : " · нет связи с сервером"); }
+function canSendData(){ return connected; }
 document.getElementById("userLine").textContent = u
-  ? ("@" + (u.username || u.first_name || u.id) + (apiMode ? " · подключаюсь…" : connected ? " · бот подключён" : " · открой reply-кнопкой"))
+  ? ("@" + (u.username || u.first_name || u.id) + (connected ? " · бот подключён" : " · открой reply-кнопкой"))
   : "Тестовый режим (открой через бота)";
 if (state.premium) document.getElementById("premiumBadge").innerHTML = '<iconify-icon icon="tabler:crown" width="14" height="14"></iconify-icon> Premium';
 
@@ -344,7 +327,6 @@ function nav(view){ currentView = view; currentSub = null; render(); updateNav()
 function updateNav(){ document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active", n.dataset.nav===currentView)); }
 function render(){
   const v = document.getElementById("view");
-  if (window._loading) { v.innerHTML = '<div class="skeleton" style="height:150px"></div><div class="skeleton"></div><div class="skeleton"></div>'; return; }
   if (currentView === "home") v.innerHTML = renderHome();
   else if (currentView === "chats") v.innerHTML = renderChats();
   else if (currentView === "settings") v.innerHTML = renderSettings();
@@ -358,37 +340,39 @@ function backHome(){ currentView = "home"; currentSub = null; render(); updateNa
 // ---------- Home ----------
 function renderHome(){
   const tiles = [
-    { key:"commands", emoji:"⚡", c:"#ffb020", name:"Команды", desc:"Все команды JUDI" },
-    { key:"chats", emoji:"💬", c:"#4aa8ff", name:"Чаты", desc:"Список и поиск" },
-    { key:"afk", emoji:"🌙", c:"#8a5cff", name:"АФК", desc:"Автоответ" },
-    { key:"mute", emoji:"🔇", c:"#ff5468", name:"Мут", desc:"Тишина в чатах" },
-    { key:"streak", emoji:"🔥", icon:"icons/огонек.png", c:"#ff7a3d", name:"Сирийчик", desc:"Ежедневная серия" },
-    { key:"spam", emoji:"📢", c:"#3ddc84", name:"Шаблоны", desc:"Быстрые сообщения" },
-    { key:"buttons", emoji:"🔘", c:"#ffd84a", name:"Кнопки", desc:"Конструктор", premium:true },
-    { key:"font", emoji:"🔤", c:"#5ee0d0", name:"Шрифт", desc:"Автооформление" },
-    { key:"games", emoji:"🎮", c:"#ff6ad5", name:"Игры", desc:"Угадай слово" },
+    { key:"commands", emoji:"⚡", icon:null, name:"Функции и команды", desc:"Все команды JUDI" },
+    { key:"chats", emoji:"💬", icon:"icons/chats.png", name:"Чаты", desc:"Список и поиск" },
+    { key:"games", emoji:"🎮", icon:"icons/games.png", name:"Игры", desc:"Угадай слово" },
+    { key:"streak", emoji:"🔥", icon:"icons/огонек.png", name:"Сирийчик", desc:"Ежедневная серия с контактом" },
+    { key:"spam", emoji:"📢", icon:"icons/spam.png", name:"Спам", desc:"Шаблоны сообщений" },
+    { key:"buttons", emoji:"🔘", icon:"icons/buttons.png", name:"Сообщения с кнопками", desc:"Конструктор", premium:true },
+    { key:"afk", emoji:"🌙", icon:"icons/afk.png", name:"АФК", desc:"Статусы отсутствия" },
+    { key:"font", emoji:"🔤", icon:"icons/font.png", name:"Шрифт", desc:"Форматирование" },
+    { key:"mute", emoji:"🔇", icon:"icons/mute.png", name:"Мут", desc:"Управление чатами" },
   ];
-  const muted = state.chats.filter(c => c.muted).length;
-  const afkOn = state.afkTemplates.some(t => t.active);
-  const online = apiMode ? !!(window._online !== false) : connected;
   return `
-    <div class="hero">
-      <h2>JUDI</h2>
-      <p>Автоматизация личных чатов Telegram Business</p>
-      <div class="pill"><span class="dot ${online ? '' : 'off'}"></span>${apiMode ? (online ? 'Сервер на связи' : 'Нет связи') : (connected ? 'Бот подключён' : 'Демо-режим')}${state.premium ? ' · 👑 Premium' : ''}</div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>${state.chats.length}</b><span>чатов</span></div>
-      <div class="stat"><b>${muted}</b><span>в муте</span></div>
-      <div class="stat"><b>${afkOn ? 'ВКЛ' : 'выкл'}</b><span>АФК</span></div>
+    <div class="card" style="padding:0;overflow:hidden;margin-top:12px;position:relative;">
+      <video id="judiBannerVideo"
+             src="${esc(window._bannerVideo || 'banners/main_menu.mp4')}"
+             autoplay muted loop playsinline
+             preload="metadata"
+             style="display:block;width:100%;height:180px;object-fit:cover;background:#111;">
+      </video>
+      <div style="position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.58);backdrop-filter:blur(8px);padding:7px 10px;border-radius:12px;font-size:12px;font-weight:600;">
+        JUDI • управление личкой
+      </div>
     </div>
     <div class="section-header">Инструменты</div>
     <div class="grid">
-      ${tiles.map(t => `
-        <div class="tile ${t.premium && !state.premium ? 'premium' : ''}" style="--c:${t.c}" onclick="openSection('${t.key}')">
-          <div class="emoji">${t.icon?`<img src="${t.icon}" style="width:40px;height:40px;object-fit:contain;" alt="">`:t.emoji}</div>
-          <div><div class="name">${t.name}</div><div class="desc">${t.desc}</div></div>
-        </div>`).join("")}
+      ${tiles.map(t=>`
+        <div class="tile ${t.premium?'premium':''}" onclick="openSection('${t.key}')">
+          <div class="emoji" style="flex-shrink:0;">${t.icon?`<img src="${t.icon}" style="width:40px;height:40px;object-fit:contain;" alt="">`:t.emoji}</div>
+          <div style="flex:1;min-width:0;">
+            <div class="name">${t.name}</div>
+            <div class="desc">${t.desc}</div>
+          </div>
+        </div>
+      `).join("")}
     </div>
     <div class="spacer"></div>
   `;
@@ -675,7 +659,7 @@ function selectChat(id){ state.selectedChat = id; saveState(); toast("Чат в�
 function sendQuickMessage(){
   const chatId = state.selectedChat;
   if (!chatId) { toast("Сначала выбери чат"); return; }
-  if (!canSendData()) { toast("Нужна связь с ботом: открой JUDI из бота"); return; }
+  if (!canSendData()) { toast("Открой JUDI reply-кнопкой 🎮 Открыть JUDI из бота"); return; }
   const chat = state.chats.find(c => c.id === chatId);
   openModal(`
     <h2>Отправить сообщение</h2>
@@ -704,7 +688,7 @@ function confirmQuickMessage(){
   };
   console.log("SEND DATA:", payload);
   try {
-    sendDataCompat(JSON.stringify(payload));
+    tg.sendData(JSON.stringify(payload));
     closeModal();
     toast("Отправляю сообщение...");
   } catch(e) {
@@ -712,14 +696,23 @@ function confirmQuickMessage(){
     toast("Ошибка отправки в бота. Смотри консоль.");
     return;
   }
-  closeIfLegacy(600);
+  setTimeout(() => { try { tg.close(); } catch(e){} }, 600);
 }
 function refreshChats(){
-  if (apiMode) { toast("Обновляю список чатов…"); loadRemote(false).then(() => toast("Чатов: " + state.chats.length)); return; }
-  if (!canSendData()){ toast("Открой JUDI кнопкой «🎮 Открыть JUDI» из бота"); return; }
-  sendDataCompat(JSON.stringify({ action: "refresh_chats" }));
+  if (!canSendData()){
+    toast("Открой JUDI reply-кнопкой 🎮 Открыть JUDI из бота");
+    return;
+  }
+  console.log("SEND DATA:", { action: "refresh_chats" });
+  tg.sendData(JSON.stringify({
+    action: "refresh_chats"
+  }));
   toast("Обновляю список чатов...");
-  closeIfLegacy(500);
+  setTimeout(() => {
+    try {
+      tg.close();
+    } catch(e) {}
+  }, 500);
 }
 function deleteChat(id){
   if (confirm("Удалить чат из списка?")){ state.chats = state.chats.filter(c=>c.id!==id); saveState(); render(); toast("Удалено"); }
@@ -766,7 +759,7 @@ function renderSection(key){
 }
 function renderCommands(){
   const rows = [
-    ["🔇",".мут","Включить мут в этом чате (ответ придёт в личку от бота)."],
+    ["🔇",".мут","Включить мут в текущем подключённом личном чате."],
     ["🔊",".мут оф","Выключить мут."],
     ["🌙",".афк","Включить AFK с сохранённым шаблоном."],
     ["🌙",".афк Текст","Включить AFK с указанным текстом ответа."],
@@ -780,10 +773,6 @@ function renderCommands(){
     ["🕵️",".история","Показать возможности истории доступных Telegram событий."],
     ["⭐",".избранное","Открыть избранные чаты в приложении."],
     ["📊",".статистика","Показать состояние текущего чата."],
-    ["⌨️",".печать Текст","Анимация печати: сообщение набирается на глазах."],
-    ["💖",".сердце","Анимация сердечек."],
-    ["🧮",".калк 2+2*2","Калькулятор: заменяет сообщение результатом."],
-    ["⏰",".напомни 10м Текст","Напоминание в личку от бота (с / м / ч / д)."],
     ["❓",".помощь","Показать список команд."],
   ];
   return `<div class="section-header">⚡ Команды JUDI</div><div class="card-desc" style="padding:0 16px 10px;">Команды отправляются в нужный личный чат, подключённый через Telegram Business.</div><div style="padding:0 14px;">${rows.map(([e,c,d])=>`<div class="tpl-card"><div class="tpl-emoji">${e}</div><div class="tpl-body"><div class="tpl-name">${c}</div><div class="tpl-text">${d}</div></div><button class="btn btn-ghost btn-sm" onclick="copyCommand('${c}')">Копировать</button></div>`).join("")}</div>${bottomBack()}`;
@@ -796,7 +785,7 @@ function renderProfile(){
  const user = u || {};
  const uname = user.username ? "@"+user.username : (user.first_name || "Пользователь JUDI");
  const uid = user.id || "—";
- const ref = state.refLink ? state.refLink : window._botLink && uid !== "—" ? `${window._botLink}?start=ref_${uid}` : "Открой приложение через бота, чтобы получить ссылку";
+ const ref = window._botLink && uid !== "—" ? `${window._botLink}?start=ref_${uid}` : "Открой приложение через бота, чтобы получить ссылку";
  return `<div class="section-header">👤 Профиль</div><div class="card"><div class="card-title">${esc(uname)}</div><div class="card-desc">ID: ${uid}</div><div class="tpl-meta" style="margin-top:10px;">${state.premium?"👑 Premium активен":"Обычный аккаунт"}</div></div><div class="card"><div class="card-title">👑 Premium</div><div class="card-desc">Сообщения с кнопками, дополнительные возможности и отключение рекламы.</div><button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="openPremium()">Купить Premium</button></div><div class="card"><div class="card-title">🎁 Пригласить друга</div><div class="card-desc">За каждого нового пользователя, который впервые запустит JUDI по твоей ссылке, тебе начисляется 2 дня Premium.</div><div class="preview-box" id="refLinkText">${esc(ref)}</div><button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="copyReferral()">Скопировать реферальную ссылку</button><button class="btn btn-ghost btn-block" style="margin-top:8px;" onclick="shareReferral()">Поделиться ссылкой</button></div>${bottomBack()}`;
 }
 function copyReferral(){ const el=document.getElementById("refLinkText"); const val=el?.textContent||""; if(navigator.clipboard?.writeText) navigator.clipboard.writeText(val).then(()=>toast("Ссылка скопирована")).catch(()=>toast("Не удалось скопировать")); else toast(val); }
@@ -831,10 +820,10 @@ function startGame(){
   const attempts = Math.max(1, Math.min(20, Number(document.getElementById("gameAttempts").value || 6)));
   const word = document.getElementById("gameWord").value.trim().toUpperCase();
   if (word && (!/^[А-ЯЁA-Z]+$/.test(word) || word.length < 3 || word.length > 20)){ toast("Слово: от 3 до 20 букв"); return; }
-  if (canSendData()){
-    sendDataCompat(JSON.stringify({action:"start_game",chatId:id,chatName:chat.name,attempts,word}));
+  if (tg && tg.sendData){
+    tg.sendData(JSON.stringify({action:"start_game",chatId:id,chatName:chat.name,attempts,word}));
     document.getElementById("gameResult").textContent = "Запрос на запуск отправлен боту.";
-    closeIfLegacy(500);
+    setTimeout(()=>{try{tg.close()}catch(e){}},500);
   } else toast("Открой JUDI через Telegram");
 }
 
@@ -862,10 +851,10 @@ function inviteStreak(){
   const sel=document.getElementById("streakChat");
   if(!sel || !sel.value){toast("Сначала подключи личный чат");return;}
   const id=Number(sel.value); const chat=state.chats.find(c=>c.id===id);
-  if(canSendData()){
-    sendDataCompat(JSON.stringify({action:"invite_streak",chatId:id,chatName:chat?.name||"Контакт"}));
+  if(tg && tg.sendData){
+    tg.sendData(JSON.stringify({action:"invite_streak",chatId:id,chatName:chat?.name||"Контакт"}));
     toast("Приглашение отправлено боту");
-    closeIfLegacy(500);
+    setTimeout(()=>{try{tg.close()}catch(e){}},500);
   } else toast("Открой JUDI через Telegram");
 }
 
@@ -956,10 +945,10 @@ function confirmSendSpam(id){
   if (!chat){ toast("Чат не найден"); return; }
   closeModal();
   const payload = { action: "send_spam", chatId: chatId, chatName: chat.name, text: t.text, repeat: t.repeat };
-  if (canSendData()) {
-    sendDataCompat(JSON.stringify(payload));
+  if (tg && tg.sendData) {
+    tg.sendData(JSON.stringify(payload));
     toast("Отправлено боту. Смотри чат с ботом.");
-    closeIfLegacy(800);
+    setTimeout(() => { try { tg.close(); } catch(e){} }, 800);
   } else {
     toast(`«${t.name}» → «${chat.name}» ×${t.repeat} (нужен бот)`);
   }
@@ -973,7 +962,7 @@ function renderButtons(){
       <div class="card">
         <div class="card-title">Premium функция</div>
         <div class="card-desc">Доступно только пользователям Premium.</div>
-        <div style="margin-top:10px;"><button class="btn btn-primary btn-block" onclick="openPremium()">Купить Premium за 99 ⭐</button></div>
+        <div style="margin-top:10px;"><button class="btn btn-primary btn-block" onclick="openPremium()">Купить Premium за 99 <img src="icons/star.png" style="width:14px;height:14px;vertical-align:middle;" alt=""></button></div>
       </div>
       ${bottomBack()}
     `;
@@ -1095,10 +1084,10 @@ function confirmSendButtons(id){
   const chat = state.chats.find(c=>c.id===chatId);
   if (!chat){ toast("Чат не найден"); return; }
   closeModal();
-  if (canSendData()) {
-    sendDataCompat(JSON.stringify({ action: "send_buttons", chatId: chatId, chatName: chat.name, text: t.text, buttons: t.buttons }));
+  if (tg && tg.sendData) {
+    tg.sendData(JSON.stringify({ action: "send_buttons", chatId: chatId, chatName: chat.name, text: t.text, buttons: t.buttons }));
     toast("Отправлено боту.");
-    closeIfLegacy(800);
+    setTimeout(() => { try { tg.close(); } catch(e){} }, 800);
   } else {
     toast(`«${t.name}» → «${chat.name}» (нужен бот)`);
   }
@@ -1112,7 +1101,7 @@ function renderAfk(){
     <div class="section-header">АФК — шаблоны статуса</div>
     <div style="padding:0 14px 10px;">
       <div class="card" style="text-align:center;">
-        <div style="font-size:72px;text-align:center;margin:0 auto;">🌙</div>
+        <img src="icons/afk.png" style="width:120px;height:120px;object-fit:contain;margin:0 auto;display:block;" alt="АФК">
         <div class="card-desc" style="margin-top:6px;">${anyActive ? "АФК включён 🟢" : "АФК выключен"}</div>
         ${anyActive ? `<div style="margin-top:10px;"><button class="btn btn-danger btn-block" onclick="turnOffAfk()">Выключить АФК</button></div>` : ""}
       </div>
@@ -1259,9 +1248,9 @@ function toggleAfk(id){
 
   saveState(); render(); toast(newActive ? "АФК включён" : "АФК выключен");
 
-  if (canSendData()) {
+  if (tg && tg.sendData) {
     const activeTpl = state.afkTemplates.find(x=>x.active);
-    sendDataCompat(JSON.stringify({
+    tg.sendData(JSON.stringify({
       action: "afk_toggle",
       active: newActive,
       template: activeTpl ? {
@@ -1281,8 +1270,8 @@ function toggleAfk(id){
 function turnOffAfk(){
   state.afkTemplates.forEach(x=> x.active = false);
   saveState(); render(); toast("АФК выключен");
-  if (canSendData()) {
-    sendDataCompat(JSON.stringify({ action: "afk_toggle", active: false, template: null }));
+  if (tg && tg.sendData) {
+    tg.sendData(JSON.stringify({ action: "afk_toggle", active: false, template: null }));
   }
 }
 
@@ -1324,8 +1313,8 @@ function saveFont(){
   f.typing = document.getElementById("font_typing").classList.contains("on");
   f.link = document.getElementById("fontLink").value.trim();
   saveState(); toast("Сохранено");
-  if (canSendData()) {
-    sendDataCompat(JSON.stringify({ action: "font_settings", settings: f }));
+  if (tg && tg.sendData) {
+    tg.sendData(JSON.stringify({ action: "font_settings", settings: f }));
   }
 }
 
@@ -1357,23 +1346,23 @@ function renderMute(){
   `;
 }
 function saveMuteReply(){ state.muteReply = document.getElementById("muteReply").value.trim(); saveState(); toast("Сохранено");
-  if (canSendData()) sendDataCompat(JSON.stringify({ action: "mute_settings", replyText: state.muteReply }));
+  if (tg && tg.sendData) tg.sendData(JSON.stringify({ action: "mute_settings", replyText: state.muteReply }));
 }
 function toggleMute(id){ const c = state.chats.find(x=>x.id===id); c.muted = !c.muted; saveState(); render(); toast(c.muted?"Мут включён":"Мут снят");
-  if (canSendData()) {
-    sendDataCompat(JSON.stringify({ action: "mute_toggle", chatId: id, chatName: c.name, muted: c.muted, replyText: state.muteReply }));
+  if (tg && tg.sendData) {
+    tg.sendData(JSON.stringify({ action: "mute_toggle", chatId: id, chatName: c.name, muted: c.muted, replyText: state.muteReply }));
   }
 }
 
 // ---------- Premium modal ----------
 function openPremium(){
   openModal(`
-    <h2>👑 Premium</h2>
+    <h2><img src="icons/crown.svg" style="width:22px;height:22px;vertical-align:middle;" alt=""> Premium</h2>
     <div class="card-desc">Открывает «Сообщения с кнопками» и другие возможности.</div>
     <div class="preview-box" style="margin:12px 0;">
-      Цена: <b>${state.stars || 99} ⭐</b> · 30 дней
+      Цена: <s style="opacity:.65;">250</s> 99 <img src="icons/star.png" style="width:14px;height:14px;vertical-align:middle;" alt="">
     </div>
-    <div class="card-desc" style="font-size:12px;">${state.stars ? 'Оплата Telegram Stars — счёт придёт в чат с ботом.' : 'Для покупки напиши @judi_666. После заявки ожидай администрацию.'}</div>
+    <div class="card-desc" style="font-size:12px;">Для покупки напиши @judi_666. После заявки ожидай администрацию.</div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="buyPremium()">Купить</button>
       <button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
@@ -1385,7 +1374,7 @@ function buyPremium(){
     const payload = { action: "buy_premium" };
     console.log("SEND DATA:", payload);
     try {
-      sendDataCompat(JSON.stringify(payload));
+      tg.sendData(JSON.stringify(payload));
       closeModal();
       toast("Запрос отправлен. Проверь чат с ботом.");
     } catch(e) {
@@ -1393,7 +1382,7 @@ function buyPremium(){
       toast("Ошибка отправки в бота. Смотри консоль.");
       return;
     }
-    closeIfLegacy(1200);
+    setTimeout(() => { try { tg.close(); } catch(e){} }, 1200);
   } else {
     state.premium = true; saveState();
     document.getElementById("premiumBadge").innerHTML = '<iconify-icon icon="tabler:crown" width="14" height="14"></iconify-icon> Premium';
@@ -1467,10 +1456,8 @@ function esc(s){ return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
 // initial
 const requestedSection = new URLSearchParams(window.location.search).get("open");
 const allowedSections = ["spam","afk","mute","streak","font","buttons","games","commands","history"];
-if (apiMode) window._loading = true;
 if (allowedSections.includes(requestedSection)) openSection(requestedSection);
 else render();
-if (apiMode) loadRemote(true);
 </script>
 <div id="modalRoot"></div>
 </body>
